@@ -53,8 +53,9 @@ void UStateMachine::AddReferencedObjects(UObject* InThis, FReferenceCollector& C
 void UStateMachine::BeginPlay()
 {
 	Super::BeginPlay();
-
-	// ...
+	currentState = states[0];
+	currentState->OnStart();
+	
 
 }
 
