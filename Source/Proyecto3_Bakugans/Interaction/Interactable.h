@@ -1,9 +1,13 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Engine/EngineTypes.h"
 #include "Engine/HitResult.h"
 #include "UObject/Interface.h"
 #include "Interactable.generated.h"
+
+/** Trace channel of the interact button ("Interact" in the project's collision settings) */
+constexpr ECollisionChannel ECC_Interact = ECC_GameTraceChannel1;
 
 UINTERFACE(MinimalAPI, BlueprintType)
 class UInteractable : public UInterface
