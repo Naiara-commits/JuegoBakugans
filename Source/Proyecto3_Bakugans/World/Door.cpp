@@ -2,6 +2,7 @@
 
 #include "Core/Debug.h"
 #include "Components/StaticMeshComponent.h"
+#include "DrawDebugHelpers.h"
 #include "Engine/StaticMesh.h"
 #include "UObject/ConstructorHelpers.h"
 
@@ -50,9 +51,12 @@ void ADoor::SetActive_Implementation(AActor* Source, bool bActive)
 	bOpen = ActiveSources.Num() >= SourcesNeeded;
 	SetActorTickEnabled(true);
 
+	// Debug: box around the panel, green if it opens and red if it closes
 	if (GameDebug::IsOn(CVarDebugInteraction))
 	{
-		GameDebug::Print(GetFName(), FString::Printf(TEXT("%s: %d/%d, %s"), *GetName(), ActiveSources.Num(), SourcesNeeded, bOpen ? TEXT("abierta") : TEXT("cerrada")), FColor::Cyan);
+		const FBox Box = Panel->Bounds.GetBox();
+		DrawDebugBox(GetWorld(), Box.GetCenter(), Box.GetExtent(), bOpen ? FColor::Green : FColor::Red, false, GameDebug::DrawTime, 0, 3.f);
+		GameDebug::Print(GetFName(), FString::Printf(TEXT("%s: %d/%d, %s"), *GetActorNameOrLabel(), ActiveSources.Num(), SourcesNeeded, bOpen ? TEXT("abierta") : TEXT("cerrada")), FColor::Cyan);
 	}
 }
 

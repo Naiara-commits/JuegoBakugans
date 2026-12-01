@@ -80,7 +80,7 @@ void ASwitch::SetOn(bool bNewOn)
 
 	if (bDebug)
 	{
-		GameDebug::Print(GetFName(), FString::Printf(TEXT("%s: %s"), *GetName(), bOn ? TEXT("encendido") : TEXT("apagado")), Color);
+		GameDebug::Print(GetFName(), FString::Printf(TEXT("%s: %s"), *GetActorNameOrLabel(), bOn ? TEXT("encendido") : TEXT("apagado")), Color);
 	}
 
 	// Button: comes back by itself
