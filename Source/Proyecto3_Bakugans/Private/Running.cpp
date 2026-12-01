@@ -4,10 +4,13 @@
 #include "Running.h"
 
 
-void URunning::OnStart() {}
+void URunning::OnStart_Implementation() {}
 
-void URunning::OnTick() {}
+void URunning::OnTick_Implementation() {}
 
-void URunning::OnEnd() {}
+void URunning::OnEnd_Implementation() {}
 
-
+bool URunning::ShouldTransition()
+{
+	return false;
+}
