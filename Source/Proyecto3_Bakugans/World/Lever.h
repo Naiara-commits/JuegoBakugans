@@ -17,7 +17,6 @@ public:
 	// Sets default values for this actor's properties
 	ALever();
 	/** IInteractable: pushes the box straight away from the side the interactor is on */
-	void Interact(AActor* Interactor, const FHitResult& Hit);
 	virtual void Interact_Implementation(AActor* Interactor, const FHitResult& Hit) override;
 	UPROPERTY(EditAnywhere)
 	int id;

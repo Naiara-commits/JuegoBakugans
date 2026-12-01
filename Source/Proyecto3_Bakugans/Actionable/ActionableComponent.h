@@ -27,6 +27,4 @@ public:
 	UPROPERTY(BlueprintAssignable, Category = "Events")
 	FOnActioned OnActioned;
 	void Action(int id);
-
-		
 };

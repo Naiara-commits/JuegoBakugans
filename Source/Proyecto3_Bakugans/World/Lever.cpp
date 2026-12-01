@@ -13,14 +13,10 @@ ALever::ALever()
 	
 }
 
-void ALever::Interact(AActor* Interactor, const FHitResult& Hit)
-{
-	actionable->Action(id);
-}
 
 void ALever::Interact_Implementation(AActor* Interactor, const FHitResult& Hit)
 {
-	Interact(Interactor, Hit);
+	Action(id);
 }
 
 // Called when the game starts or when spawned
