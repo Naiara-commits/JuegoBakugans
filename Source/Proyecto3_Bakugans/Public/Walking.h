@@ -14,12 +14,13 @@ UCLASS()
 class PROYECTO3_BAKUGANS_API UWalking : public UObject, public IState
 {
 	GENERATED_BODY()
-	const int TRANSITION_SPEED;
+	const int TRANSITION_SPEED = 3;
 	UPROPERTY(EditAnywhere)
 	int speed;
-	virtual void OnStart() override;
-	virtual void OnTick() override;
-	virtual void OnEnd() override;
+public:
+	virtual void OnStart_Implementation() override;
+	virtual void OnTick_Implementation() override;
+	virtual void OnEnd_Implementation() override;
 	
 private:
 	bool ShouldTransition();

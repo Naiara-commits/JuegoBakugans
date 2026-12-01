@@ -4,7 +4,6 @@
 
 #include "CoreMinimal.h"
 #include "UObject/Interface.h"
-
 #include "State.generated.h"
 
 // This class does not need to be modified.
@@ -12,6 +11,8 @@ UINTERFACE(MinimalAPI)
 class UState : public UInterface
 {
 	GENERATED_BODY()
+
+
 };
 
 /**
@@ -20,12 +21,11 @@ class UState : public UInterface
 class PROYECTO3_BAKUGANS_API IState
 {
 	GENERATED_BODY()
-
-
-	// Add interface functions to this class. This is the class that will be inherited to implement this interface.
 public:
-	virtual void OnStart() = 0;
-	virtual void OnTick() = 0;
-	virtual void OnEnd() = 0;
-	
+	UFUNCTION(BlueprintCallable, BlueprintNativeEvent, Category = "State")
+	void OnStart();
+	UFUNCTION(BlueprintCallable, BlueprintNativeEvent, Category = "State")
+	void OnTick();
+	UFUNCTION(BlueprintCallable, BlueprintNativeEvent, Category = "State")
+	void OnEnd();
 };

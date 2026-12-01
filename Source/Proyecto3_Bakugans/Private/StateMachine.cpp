@@ -66,7 +66,7 @@ void UStateMachine::AddReferencedObjects(UObject* InThis, FReferenceCollector& C
 void UStateMachine::BeginPlay()
 {
 	Super::BeginPlay();
-	currentState->OnStart();
+	currentState->OnStart_Implementation();
 	
 
 }
@@ -77,7 +77,7 @@ void UStateMachine::TickComponent(float DeltaTime, ELevelTick TickType, FActorCo
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
 	if (currentState)
-		currentState->OnTick();
+		currentState->OnTick_Implementation();
 	// ...
 }
 
@@ -96,9 +96,9 @@ void UStateMachine::ChangeState(FString state)
 	IState* target = FindState(state);
 	if (target) 
 	{
-		currentState->OnEnd();
+		currentState->OnEnd_Implementation();
 		currentState = target;
-		currentState->OnStart();
+		currentState->OnStart_Implementation();
 	}
 }
 
@@ -108,9 +108,9 @@ inline void UStateMachine::ChangeState()
 	IState* target = FindState<T>();
 	if (target)
 	{
-		currentState->OnEnd();
-		currentState = target;
-		currentState->OnStart();
+	currentState->OnEnd_Implementation();
+	currentState = FindState<T>();
+	currentState->OnStart_Implementation();
 	}
 }
 

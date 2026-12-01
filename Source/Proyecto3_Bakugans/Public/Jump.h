@@ -14,10 +14,11 @@ UCLASS()
 class PROYECTO3_BAKUGANS_API UJump : public UObject, public IState
 {
 	GENERATED_BODY()
-	
-	virtual void OnStart() override;
-	virtual void OnTick() override;
-	virtual void OnEnd() override;
+public:
+
+	virtual void OnStart_Implementation() override;
+	virtual void OnTick_Implementation() override;
+	virtual void OnEnd_Implementation() override;
 	
 	
 };
