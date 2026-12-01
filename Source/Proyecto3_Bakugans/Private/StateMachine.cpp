@@ -38,6 +38,17 @@ UStateMachine::UStateMachine()
 }
 
 
+void UStateMachine::AddReferencedObjects(UObject* InThis, FReferenceCollector& Collector)
+{
+	for (IState* state : CastChecked<UStateMachine>(InThis)->states)
+	{
+		TObjectPtr<UObject> object = Cast<UObject>(state);
+		Collector.AddReferencedObject(object);
+	}
+	Super::AddReferencedObjects(InThis, Collector);
+}
+
+
 // Called when the game starts
 void UStateMachine::BeginPlay()
 {

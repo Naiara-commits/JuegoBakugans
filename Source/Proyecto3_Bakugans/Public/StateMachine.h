@@ -30,6 +30,8 @@ public:
 	// Sets default values for this component's properties
 	UStateMachine();
 
+	static void AddReferencedObjects(UObject* InThis, FReferenceCollector& Collector);
+
 protected:
 	// Called when the game starts
 	virtual void BeginPlay() override;
