@@ -3,10 +3,14 @@
 
 #include "Walking.h"
 
-void UWalking::OnStart() {}
+void UWalking::OnStart_Implementation() {}
 
-void UWalking::OnTick() {}
+void UWalking::OnTick_Implementation() {}
 
-void UWalking::OnEnd() {}
+void UWalking::OnEnd_Implementation() {}
 
 
+bool UWalking::ShouldTransition()
+{
+	return false;
+}

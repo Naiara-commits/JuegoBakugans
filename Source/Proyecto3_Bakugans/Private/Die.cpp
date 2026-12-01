@@ -3,11 +3,11 @@
 
 #include "Die.h"
 
-void UDie::OnStart() {}
+void UDie::OnStart_Implementation() {}
 
-void UDie::OnTick() {}
+void UDie::OnTick_Implementation() {}
 
-void UDie::OnEnd() {}
+void UDie::OnEnd_Implementation() {}
 
 
 
