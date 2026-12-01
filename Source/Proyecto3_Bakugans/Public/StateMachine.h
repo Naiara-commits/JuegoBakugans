@@ -4,7 +4,15 @@
 
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
+#include "GameFramework/Actor.h" 
 #include "State.h"
+#include "Idle.h"
+#include "Die.h"
+#include "Hit.h"
+#include "Jump.h"
+#include "Land.h"
+#include "Running.h"
+#include "Walking.h"
 #include <vector>
 #include <map>
 #include "Idle.h"
@@ -26,6 +34,8 @@ private:
 	std::vector<IState*> states;
 	std::map<FString, IState*> stateDict;
 
+	UActor* parentActor;
+	TObjectPtr<AActor> parentActor;
 public:	
 	// Sets default values for this component's properties
 	UStateMachine();

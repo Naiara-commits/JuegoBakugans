@@ -5,11 +5,11 @@
 
 
 
-void UHit::OnStart() {}
+void UHit::OnStart_Implementation() {}
 
-void UHit::OnTick() {}
+void UHit::OnTick_Implementation() {}
 
-void UHit::OnEnd() {}
+void UHit::OnEnd_Implementation() {}
 
 
 
