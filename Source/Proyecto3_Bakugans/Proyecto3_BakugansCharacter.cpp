@@ -13,6 +13,7 @@
 #include "Proyecto3_Bakugans.h"
 #include "Core/Debug.h"
 #include "Player/InteractionComponent.h"
+#include "Player/GrabComponent.h"
 #include "Combat/HealthComponent.h"
 #include "DrawDebugHelpers.h"
 
@@ -52,6 +53,7 @@ AProyecto3_BakugansCharacter::AProyecto3_BakugansCharacter()
 	FollowCamera->bUsePawnControlRotation = false;
 
 	InteractionComponent = CreateDefaultSubobject<UInteractionComponent>(TEXT("InteractionComponent"));
+	GrabComponent = CreateDefaultSubobject<UGrabComponent>(TEXT("GrabComponent"));
 	HealthComponent = CreateDefaultSubobject<UHealthComponent>(TEXT("HealthComponent"));
 
 	// Physics objects only move when interacted with, not when we walk into them
@@ -170,6 +172,12 @@ void AProyecto3_BakugansCharacter::DoJumpEnd()
 
 void AProyecto3_BakugansCharacter::DoInteract()
 {
+	// With something in the hands, the same button throws it
+	if (GrabComponent->IsHolding())
+	{
+		GrabComponent->Throw();
+		return;
+	}
 	InteractionComponent->TryInteract();
 }
 

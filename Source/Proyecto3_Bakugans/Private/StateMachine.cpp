@@ -33,8 +33,32 @@ UStateMachine::UStateMachine()
 	// Set this component to be initialized when the game starts, and to be ticked every frame.  You can turn these features
 	// off to improve performance if you don't need them.
 	PrimaryComponentTick.bCanEverTick = true;
+	states = std::vector<IState*> { 
+		NewObject<UIdle>(), // This will be the first
+
+		NewObject<UWalking>(),
+		NewObject<URunning>(),
+
+		NewObject<UHit>(),
+
+		NewObject<UJump>(),
+		NewObject<ULand>(),
+
+		NewObject<UDie>(),
+	};
+	currentState = states[0];
+
+}
 
 
+void UStateMachine::AddReferencedObjects(UObject* InThis, FReferenceCollector& Collector)
+{
+	for (IState* state : CastChecked<UStateMachine>(InThis)->states)
+	{
+		TObjectPtr<UObject> object = Cast<UObject>(state);
+		Collector.AddReferencedObject(object);
+	}
+	Super::AddReferencedObjects(InThis, Collector);
 }
 
 
@@ -42,8 +66,8 @@ UStateMachine::UStateMachine()
 void UStateMachine::BeginPlay()
 {
 	Super::BeginPlay();
-
-	// ...
+	currentState->OnStart_Implementation();
+	
 
 }
 
@@ -53,7 +77,7 @@ void UStateMachine::TickComponent(float DeltaTime, ELevelTick TickType, FActorCo
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
 	if (currentState)
-		currentState->OnTick();
+		currentState->OnTick_Implementation();
 	// ...
 }
 
@@ -72,9 +96,9 @@ void UStateMachine::ChangeState(FString state)
 	IState* target = FindState(state);
 	if (target) 
 	{
-		currentState->OnEnd();
+		currentState->OnEnd_Implementation();
 		currentState = target;
-		currentState->OnStart();
+		currentState->OnStart_Implementation();
 	}
 }
 
@@ -84,9 +108,9 @@ inline void UStateMachine::ChangeState()
 	IState* target = FindState<T>();
 	if (target)
 	{
-		currentState->OnEnd();
-		currentState = target;
-		currentState->OnStart();
+	currentState->OnEnd_Implementation();
+	currentState = FindState<T>();
+	currentState->OnStart_Implementation();
 	}
 }
 

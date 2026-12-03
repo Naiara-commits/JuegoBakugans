@@ -3,11 +3,11 @@
 
 #include "Land.h"
 
-void ULand::OnStart() {}
+void ULand::OnStart_Implementation() {}
 
-void ULand::OnTick() {}
+void ULand::OnTick_Implementation() {}
 
-void ULand::OnEnd() {}
+void ULand::OnEnd_Implementation() {}
 
 
 

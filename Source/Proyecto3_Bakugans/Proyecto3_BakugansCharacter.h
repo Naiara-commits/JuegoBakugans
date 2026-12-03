@@ -11,6 +11,7 @@ class USpringArmComponent;
 class UCameraComponent;
 class UInputAction;
 class UInteractionComponent;
+class UGrabComponent;
 class UHealthComponent;
 struct FInputActionValue;
 
@@ -58,6 +59,10 @@ protected:
 	/** Finds what is in front and interacts with it */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Components", meta = (AllowPrivateAccess = "true"))
 	TObjectPtr<UInteractionComponent> InteractionComponent;
+
+	/** Carries and throws objects */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Components", meta = (AllowPrivateAccess = "true"))
+	TObjectPtr<UGrabComponent> GrabComponent;
 
 	/** Hearts of the player; the HUD shows them */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Components", meta = (AllowPrivateAccess = "true"))
