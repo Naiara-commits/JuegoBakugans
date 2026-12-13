@@ -3,11 +3,11 @@
 
 #include "Idle.h"
 
-void UIdle::OnStart(){}
+void UIdle::OnStart_Implementation(){}
 
-void UIdle::OnTick(){}
+void UIdle::OnTick_Implementation(){}
 
-void UIdle::OnEnd(){}
+void UIdle::OnEnd_Implementation(){}
 
 
 

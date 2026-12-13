@@ -79,18 +79,12 @@ void UInteractionComponent::DrawDebug() const
 		return;
 	}
 
-	// Reach: grey when ready, red with a countdown above the owner while on cooldown
+	// Reach: grey when ready, red while on cooldown
 	FVector Start, End;
 	GetSweep(Start, End);
-	const float Remaining = GetCooldownRemaining();
-	const FColor Color = Remaining > 0.f ? FColor::Red : FColor(160, 160, 160);
+	const FColor Color = GetCooldownRemaining() > 0.f ? FColor::Red : FColor(160, 160, 160);
 	DrawDebugSphere(GetWorld(), End, Radius, 8, Color);
 	DrawDebugLine(GetWorld(), Start, End, Color);
-
-	if (Remaining > 0.f)
-	{
-		DrawDebugString(GetWorld(), Owner->GetActorLocation() + FVector(0.f, 0.f, 120.f), FString::Printf(TEXT("%.2f s"), Remaining), nullptr, Color, -1.f, true);
-	}
 }
 
 void UInteractionComponent::GetSweep(FVector& OutStart, FVector& OutEnd) const

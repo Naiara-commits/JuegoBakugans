@@ -3,11 +3,11 @@
 
 #include "Jump.h"
 
-void UJump::OnStart() {}
+void UJump::OnStart_Implementation() {}
 
-void UJump::OnTick() {}
+void UJump::OnTick_Implementation() {}
 
-void UJump::OnEnd() {}
+void UJump::OnEnd_Implementation() {}
 
 
 
