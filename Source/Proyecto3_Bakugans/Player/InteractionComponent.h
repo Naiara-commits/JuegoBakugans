@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
+#include "Interaction/Interactable.h"
 #include "InteractionComponent.generated.h"
 
 /**
@@ -42,7 +43,7 @@ protected:
 
 	/** Interact trace channel: only interactive things respond to it (Overlap), so walls don't get in the way */
 	UPROPERTY(EditDefaultsOnly, Category = "Interaction")
-	TEnumAsByte<ECollisionChannel> TraceChannel = ECC_GameTraceChannel1;
+	TEnumAsByte<ECollisionChannel> TraceChannel = ECC_Interact;
 
 private:
 	/** Start and end of the sweep, in front of the owner */

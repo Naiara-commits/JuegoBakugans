@@ -15,7 +15,7 @@ APushableBox::APushableBox()
 	Body = CreateDefaultSubobject<UBoxComponent>(TEXT("Body"));
 	Body->SetBoxExtent(FVector(50.f));
 	Body->SetCollisionProfileName(TEXT("PhysicsActor"));
-	Body->SetCollisionResponseToChannel(ECC_GameTraceChannel1, ECR_Overlap);
+	Body->SetCollisionResponseToChannel(ECC_Interact, ECR_Overlap);
 	Body->SetMobility(EComponentMobility::Movable);
 	Body->SetSimulatePhysics(true);
 	SetRootComponent(Body);
@@ -72,7 +72,7 @@ void APushableBox::Interact_Implementation(AActor* Interactor, const FHitResult&
 
 FVector APushableBox::GetPushAxis(const AActor* Interactor) const
 {
-	// Where the interactor is, seen from the box; the box moves the opposite way along the dominant axis
+	// From the interactor to the box, in the box's own axes; it moves along the longest one
 	const FVector FromInteractor = GetActorTransform().InverseTransformVectorNoScale(GetActorLocation() - Interactor->GetActorLocation());
 	if (FMath::Abs(FromInteractor.X) >= FMath::Abs(FromInteractor.Y))
 	{
