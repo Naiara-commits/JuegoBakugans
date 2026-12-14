@@ -4,7 +4,7 @@
 #include "AIController.h"
 #include "EnemyAIController.generated.h"
 
-UCLASS
+UCLASS()
 class PROYECTO3_BAKUGANS_API AEnemyAIController : public AAIController
 {
 		GENERATED_BODY()
