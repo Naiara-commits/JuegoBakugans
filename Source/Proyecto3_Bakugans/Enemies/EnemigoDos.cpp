@@ -74,14 +74,14 @@ void AEnemigoDos::ManejoPatrol(float DeltaTime)
 bool AEnemigoDos::ComprobarSiJugador(FVector& OutDetectedLocation) const
 {
 	const FVector start = GetActorLocation();
-	const FVector end = start - FVector(0.0f, 0.0f, RaycastLength);
+	const FVector end = start - FVector(0.0f, 0.0f, longRaycast);
 
 	FHitResult resultadoChoque;
 	FCollisionQueryParams queryParams;
 	queryParams.AddIgnoredActor(this);
 
 	const bool bHit = GetWorld()->LineTraceSingleByChannel(resultadoChoque, start, end, ECC_Pawn, queryParams);
-	if (bDrawDebugRay)
+	if (bDibujarRaycast)
 	{
 		const FColor colorRayo = bHit ? FColor::Red : FColor::Green;
 		DrawDebugLine(GetWorld(), start, end, colorRayo, false, 0.0f, 0, 2.0f);
@@ -110,7 +110,7 @@ void AEnemigoDos::ManejoLerpBajada(float DeltaTime)
 	FHitResult SweepHit;
 	SetActorLocation(nuevaPos, true, &SweepHit);
 
-	if (Alpha >= 1.0f || SweepHit.bBlockingHit)
+	if (Alfa >= 1.0f || SweepHit.bBlockingHit)
 	{
 		posFinalBajada = GetActorLocation();
 		tiempoLerp = 0.0f;
@@ -122,13 +122,13 @@ void AEnemigoDos::ManejoLerpBajada(float DeltaTime)
 void AEnemigoDos::ManejoLerpSubida(float DeltaTime)
 {
 	tiempoLerp += DeltaTime;
-	const float Alfa = FMath::Clamp(tiempoLerp / FMath::Max(duracionSubida, 0.01f), 0.0f, 1.0f);
+	const float Alfa = FMath::Clamp(tiempoLerp / FMath::Max(duracionVuelta, 0.01f), 0.0f, 1.0f);
 
 	const FVector nuevaPos = FMath::Lerp(posFinalBajada, posComienzoBajada, Alfa);
 
 	if (Alfa >= 1.0f)
 	{
-		bEstaSubiendo = false,
+		bEstaSubiendo = false;
 	}
 }
 //// Called to bind functionality to input
