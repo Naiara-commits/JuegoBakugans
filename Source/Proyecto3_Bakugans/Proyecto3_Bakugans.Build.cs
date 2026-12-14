@@ -19,7 +19,8 @@ public class Proyecto3_Bakugans : ModuleRules
 			"GameplayStateTreeModule",
 			"UMG",
 			"Slate",
-			"SlateCore"
+			"SlateCore",
+			"NavigationSystem",
 		});
 
 		PrivateDependencyModuleNames.AddRange(new string[] { });
@@ -38,7 +39,7 @@ public class Proyecto3_Bakugans : ModuleRules
 			"Proyecto3_Bakugans/Variant_SideScrolling/AI",
 			"Proyecto3_Bakugans/Variant_SideScrolling/Gameplay",
 			"Proyecto3_Bakugans/Variant_SideScrolling/Interfaces",
-			"Proyecto3_Bakugans/Variant_SideScrolling/UI"
+			"Proyecto3_Bakugans/Variant_SideScrolling/UI",
 		});
 
 		// Uncomment if you are using Slate UI
