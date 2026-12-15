@@ -23,7 +23,7 @@ public:
 	float PatrolRadius = 400.f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "AI")
-	float DetectionRadius = 700.f;
+	float DetectionRadius = 100.f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "AI|Movement")
 	float PatrolSpeed = 200.f;
