@@ -12,6 +12,7 @@
 #include "UI/GameHUDWidget.h"
 #include "UI/HeartsWidget.h"
 #include "UI/PauseMenuWidget.h"
+#include "World/CollectiblesSubsystem.h"
 #include "EngineUtils.h"
 #include "GameFramework/DamageType.h"
 #include "Kismet/GameplayStatics.h"
@@ -89,6 +90,8 @@ void AProyecto3_BakugansPlayerController::SetupInputComponent()
 		InputComponent->BindKey(EKeys::K, IE_Pressed, this, &AProyecto3_BakugansPlayerController::DebugDamagePlayer);
 		InputComponent->BindKey(EKeys::J, IE_Pressed, this, &AProyecto3_BakugansPlayerController::DebugDamageOthers);
 		InputComponent->BindKey(EKeys::H, IE_Pressed, this, &AProyecto3_BakugansPlayerController::DebugHealAll);
+		InputComponent->BindKey(EKeys::One, IE_Pressed, this, &AProyecto3_BakugansPlayerController::DebugAddCoin);
+		InputComponent->BindKey(EKeys::Two, IE_Pressed, this, &AProyecto3_BakugansPlayerController::DebugAddPage);
 #endif
 	}
 }
@@ -178,5 +181,21 @@ void AProyecto3_BakugansPlayerController::DebugHealAll()
 		{
 			Health->ResetHealth();
 		}
+	}
+}
+
+void AProyecto3_BakugansPlayerController::DebugAddCoin()
+{
+	if (UCollectiblesSubsystem* Collectibles = GetWorld()->GetSubsystem<UCollectiblesSubsystem>())
+	{
+		Collectibles->AddCoins();
+	}
+}
+
+void AProyecto3_BakugansPlayerController::DebugAddPage()
+{
+	if (UCollectiblesSubsystem* Collectibles = GetWorld()->GetSubsystem<UCollectiblesSubsystem>())
+	{
+		Collectibles->AddPage();
 	}
 }

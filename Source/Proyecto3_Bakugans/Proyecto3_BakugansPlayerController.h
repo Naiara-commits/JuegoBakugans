@@ -85,9 +85,12 @@ protected:
 	/** Returns true if the player should use UMG touch controls */
 	bool ShouldUseTouchControls() const;
 
-	/** Debug keys (not in Shipping builds): K hurts the player, J hurts everyone else with health, H heals everyone */
+	/** Debug keys (not in Shipping builds): K hurts the player, J hurts everyone else with health, H heals everyone,
+	 *  1 adds a coin and 2 a page fragment */
 	void DebugDamagePlayer();
 	void DebugDamageOthers();
 	void DebugHealAll();
+	void DebugAddCoin();
+	void DebugAddPage();
 
 };
