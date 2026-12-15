@@ -34,7 +34,6 @@ private:
 	std::vector<IState*> states;
 	std::map<FString, IState*> stateDict;
 
-	UActor* parentActor;
 	TObjectPtr<AActor> parentActor;
 public:	
 	// Sets default values for this component's properties
