@@ -1,13 +1,16 @@
 #include "UI/MenuWidgetBase.h"
 
+#include "Proyecto3_Bakugans.h"
 #include "Blueprint/WidgetTree.h"
 #include "Components/Button.h"
 #include "Components/CanvasPanel.h"
 #include "Components/CanvasPanelSlot.h"
 #include "Components/HorizontalBoxSlot.h"
 #include "Components/Image.h"
+#include "Components/ScaleBox.h"
 #include "Components/SizeBox.h"
 #include "Components/TextBlock.h"
+#include "Engine/Texture2D.h"
 
 void UMenuWidgetBase::NativeOnInitialized()
 {
@@ -30,7 +33,38 @@ void UMenuWidgetBase::NativeOnInitialized()
 	Dim->SetColorAndOpacity(FLinearColor(0.f, 0.f, 0.f, 0.6f));
 	Fill(Root, Dim);
 
-	BuildLayout(Root);
+	UTexture2D* Art = Background.LoadSynchronous();
+	if (!Art)
+	{
+		// A missing texture falls back to plain buttons instead of a blank screen
+		if (HasArt())
+		{
+			UE_LOG(LogProyecto3_Bakugans, Warning, TEXT("%s: art %s not found, using plain buttons"), *GetName(), *Background.ToString());
+			Background.Reset();
+		}
+		BuildLayout(Root);
+		return;
+	}
+
+	// Art and hit areas share one 1920x1080 canvas scaled as a whole (ScaleToFit), so the painted
+	// buttons stay under the hit areas at any aspect ratio
+	UScaleBox* Fit = WidgetTree->ConstructWidget<UScaleBox>();
+	Fit->SetStretch(EStretch::ScaleToFit);
+	Fill(Root, Fit);
+
+	USizeBox* ArtSize = WidgetTree->ConstructWidget<USizeBox>();
+	ArtSize->SetWidthOverride(1920.f);
+	ArtSize->SetHeightOverride(1080.f);
+	Fit->AddChild(ArtSize);
+
+	UCanvasPanel* ArtCanvas = WidgetTree->ConstructWidget<UCanvasPanel>();
+	ArtSize->AddChild(ArtCanvas);
+
+	UImage* ArtImage = WidgetTree->ConstructWidget<UImage>();
+	ArtImage->SetBrushFromTexture(Art);
+	Fill(ArtCanvas, ArtImage);
+
+	BuildLayout(ArtCanvas);
 }
 
 void UMenuWidgetBase::NativeConstruct()
@@ -96,6 +130,18 @@ UButton* UMenuWidgetBase::AddButton(UPanelWidget* Parent, const FText& Label, FN
 	LabelText->SetColorAndOpacity(FLinearColor::Black);
 	Button->AddChild(LabelText);
 
+	// Over art the button is already painted: only a glow on hover and a shade when disabled
+	if (HasArt())
+	{
+		LabelText->SetVisibility(ESlateVisibility::Hidden);
+		FButtonStyle Style = Button->GetStyle();
+		Style.Normal.TintColor = FSlateColor(FLinearColor::Transparent);
+		Style.Hovered.TintColor = FSlateColor(FLinearColor(1.f, 1.f, 1.f, 0.25f));
+		Style.Pressed.TintColor = FSlateColor(FLinearColor(1.f, 1.f, 1.f, 0.4f));
+		Style.Disabled.TintColor = FSlateColor(FLinearColor(0.f, 0.f, 0.f, 0.45f));
+		Button->SetStyle(Style);
+	}
+
 	FScriptDelegate OnClick;
 	OnClick.BindUFunction(this, Handler);
 	Button->OnClicked.Add(OnClick);
@@ -116,6 +162,11 @@ UButton* UMenuWidgetBase::AddButton(UPanelWidget* Parent, const FText& Label, FN
 UButton* UMenuWidgetBase::PlaceButton(UCanvasPanel* Root, const FText& Label, FName Handler, const FVector2D& Point)
 {
 	USizeBox* Holder = WidgetTree->ConstructWidget<USizeBox>();
+	if (HasArt())
+	{
+		Holder->SetWidthOverride(ArtButtonSize.X);
+		Holder->SetHeightOverride(ArtButtonSize.Y);
+	}
 	Place(Root, Holder, FAnchors(Point.X, Point.Y), FVector2D::ZeroVector, FVector2D(0.5f, 0.5f));
 	return AddButton(Holder, Label, Handler);
 }
