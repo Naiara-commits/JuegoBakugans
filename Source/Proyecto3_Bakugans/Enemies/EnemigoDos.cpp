@@ -89,10 +89,11 @@ bool AEnemigoDos::ComprobarSiJugador(FVector& OutDetectedLocation) const
 
 	if (bHit && resultadoChoque.GetActor())
 	{
-		APawn* pawnDetectado = Cast<APawn>(resultadoChoque.GetActor());
-		if (pawnDetectado && pawnDetectado->IsPlayerControlled())
+		ACharacter* pjDetectado = Cast<ACharacter>(resultadoChoque.GetActor());
+		if (pjDetectado && pjDetectado->IsPlayerControlled())
 		{
-			OutDetectedLocation = resultadoChoque.ImpactPoint;
+			const float HalfHeight = HitChar->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+			OutDetectedLocation = HitChar->GetActorLocation() - FVector(0.0f, 0.0f, HalfHeight);
 			return true;
 		}
 	}
@@ -125,6 +126,7 @@ void AEnemigoDos::ManejoLerpSubida(float DeltaTime)
 	const float Alfa = FMath::Clamp(tiempoLerp / FMath::Max(duracionVuelta, 0.01f), 0.0f, 1.0f);
 
 	const FVector nuevaPos = FMath::Lerp(posFinalBajada, posComienzoBajada, Alfa);
+	SetActorLocation(nuevaPos, false);
 
 	if (Alfa >= 1.0f)
 	{
