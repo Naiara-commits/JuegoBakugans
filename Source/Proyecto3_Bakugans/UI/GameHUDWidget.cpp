@@ -1,9 +1,15 @@
 #include "UI/GameHUDWidget.h"
 
 #include "UI/HeartsWidget.h"
+#include "World/CollectiblesSubsystem.h"
 #include "Blueprint/WidgetTree.h"
 #include "Components/CanvasPanel.h"
 #include "Components/CanvasPanelSlot.h"
+#include "Components/TextBlock.h"
+#include "Components/VerticalBox.h"
+#include "Components/VerticalBoxSlot.h"
+
+#define LOCTEXT_NAMESPACE "GameHUD"
 
 namespace
 {
@@ -31,6 +37,17 @@ void UGameHUDWidget::NativeOnInitialized()
 
 	Root = WidgetTree->ConstructWidget<UCanvasPanel>();
 	WidgetTree->RootWidget = Root;
+
+	UVerticalBox* Counters = WidgetTree->ConstructWidget<UVerticalBox>();
+	PlaceInCorner(Root, Counters, FVector2D(1.f, 0.f));
+	CoinsText = AddCounter(Counters);
+	PagesText = AddCounter(Counters);
+
+	if (UCollectiblesSubsystem* Collectibles = GetWorld()->GetSubsystem<UCollectiblesSubsystem>())
+	{
+		Collectibles->OnChanged.AddDynamic(this, &UGameHUDWidget::Refresh);
+	}
+	Refresh();
 }
 
 UHeartsWidget* UGameHUDWidget::AddHearts(TSubclassOf<UHeartsWidget> HeartsClass)
@@ -48,3 +65,26 @@ UHeartsWidget* UGameHUDWidget::AddHearts(TSubclassOf<UHeartsWidget> HeartsClass)
 	}
 	return Hearts;
 }
+
+UTextBlock* UGameHUDWidget::AddCounter(UVerticalBox* Counters)
+{
+	UTextBlock* Counter = WidgetTree->ConstructWidget<UTextBlock>();
+	FSlateFontInfo Font = Counter->GetFont();
+	Font.Size = 28;
+	Counter->SetFont(Font);
+	Counters->AddChildToVerticalBox(Counter)->SetHorizontalAlignment(HAlign_Right);
+	return Counter;
+}
+
+void UGameHUDWidget::Refresh()
+{
+	const UCollectiblesSubsystem* Collectibles = GetWorld()->GetSubsystem<UCollectiblesSubsystem>();
+	if (!Collectibles)
+	{
+		return;
+	}
+	CoinsText->SetText(FText::Format(LOCTEXT("Coins", "Monedas: {0}"), Collectibles->GetCoins()));
+	PagesText->SetText(FText::Format(LOCTEXT("Pages", "Páginas: {0}"), Collectibles->GetPages()));
+}
+
+#undef LOCTEXT_NAMESPACE
