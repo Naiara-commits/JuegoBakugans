@@ -12,6 +12,9 @@ namespace
 ULevelSelectWidget::ULevelSelectWidget(const FObjectInitializer& ObjectInitializer)
 	: Super(ObjectInitializer)
 {
+	Background = TSoftObjectPtr<UTexture2D>(FSoftObjectPath(TEXT("/Game/UI/Art/T_UI_LevelSelect.T_UI_LevelSelect")));
+	ArtButtonSize = FVector2D(220.f, 260.f);
+
 	// The GDD has three levels; only the first one exists for now
 	Levels.SetNum(UE_ARRAY_COUNT(LevelSpots));
 	Levels[0] = TSoftObjectPtr<UWorld>(FSoftObjectPath(TEXT("/Game/Maps/Nivel1/Level1.Level1")));

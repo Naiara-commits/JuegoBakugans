@@ -10,6 +10,9 @@ class PROYECTO3_BAKUGANS_API UMainMenuWidget : public UMenuWidgetBase
 {
 	GENERATED_BODY()
 
+public:
+	UMainMenuWidget(const FObjectInitializer& ObjectInitializer);
+
 protected:
 	virtual void BuildLayout(UCanvasPanel* Root) override;
 

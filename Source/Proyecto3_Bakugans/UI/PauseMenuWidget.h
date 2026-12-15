@@ -14,6 +14,8 @@ class PROYECTO3_BAKUGANS_API UPauseMenuWidget : public UMenuWidgetBase
 	GENERATED_BODY()
 
 public:
+	UPauseMenuWidget(const FObjectInitializer& ObjectInitializer);
+
 	/** Keys that open the pause menu and close it again. Escape also stops Play In Editor, so use P there */
 	static TConstArrayView<FKey> GetPauseKeys();
 
