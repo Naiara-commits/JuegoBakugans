@@ -8,6 +8,7 @@
 
 class UInputMappingContext;
 class UUserWidget;
+class UGameHUDWidget;
 class UHeartsWidget;
 class UPauseMenuWidget;
 
@@ -44,6 +45,14 @@ protected:
 	/** If true, the player will use UMG touch controls even if not playing on mobile platforms */
 	UPROPERTY(EditAnywhere, Config, Category = "Input|Touch Controls")
 	bool bForceTouchControls = false;
+
+	/** In-game HUD: hearts, coins and page fragments */
+	UPROPERTY(EditAnywhere, Category="UI")
+	TSubclassOf<UGameHUDWidget> HUDWidgetClass;
+
+	/** The HUD on screen, created once for the whole session */
+	UPROPERTY()
+	TObjectPtr<UGameHUDWidget> HUDWidget;
 
 	/** Hearts row shown on the HUD (WBP_Hearts) */
 	UPROPERTY(EditAnywhere, Category="UI")

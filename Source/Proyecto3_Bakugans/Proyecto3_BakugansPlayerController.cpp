@@ -9,6 +9,7 @@
 #include "Proyecto3_Bakugans.h"
 #include "Widgets/Input/SVirtualJoystick.h"
 #include "Combat/HealthComponent.h"
+#include "UI/GameHUDWidget.h"
 #include "UI/HeartsWidget.h"
 #include "UI/PauseMenuWidget.h"
 #include "EngineUtils.h"
@@ -17,6 +18,7 @@
 
 AProyecto3_BakugansPlayerController::AProyecto3_BakugansPlayerController()
 {
+	HUDWidgetClass = UGameHUDWidget::StaticClass();
 	PauseMenuClass = UPauseMenuWidget::StaticClass();
 }
 
@@ -95,24 +97,26 @@ void AProyecto3_BakugansPlayerController::OnPossess(APawn* InPawn)
 {
 	Super::OnPossess(InPawn);
 
-	if (!IsLocalPlayerController() || !HeartsWidgetClass)
+	if (!IsLocalPlayerController())
 	{
 		return;
 	}
 
-	// One hearts row for the whole session, pointed at whichever pawn we control
-	if (!HeartsWidget)
+	// One HUD for the whole session, its hearts pointed at whichever pawn we control
+	if (!HUDWidget)
 	{
-		HeartsWidget = CreateWidget<UHeartsWidget>(this, HeartsWidgetClass);
-		if (!HeartsWidget)
+		HUDWidget = CreateWidget<UGameHUDWidget>(this, HUDWidgetClass);
+		if (!HUDWidget)
 		{
 			return;
 		}
-		// Top-left corner at its natural size, with a margin from the screen edge
-		HeartsWidget->AddToPlayerScreen();
-		HeartsWidget->SetPositionInViewport(FVector2D(32.f, 32.f));
+		HUDWidget->AddToPlayerScreen();
+		HeartsWidget = HUDWidget->AddHearts(HeartsWidgetClass);
 	}
-	HeartsWidget->BindToHealth(InPawn ? InPawn->FindComponentByClass<UHealthComponent>() : nullptr);
+	if (HeartsWidget)
+	{
+		HeartsWidget->BindToHealth(InPawn ? InPawn->FindComponentByClass<UHealthComponent>() : nullptr);
+	}
 }
 
 void AProyecto3_BakugansPlayerController::OpenPauseMenu()
