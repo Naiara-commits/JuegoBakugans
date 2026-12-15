@@ -10,13 +10,26 @@
 #include "Widgets/Input/SVirtualJoystick.h"
 #include "Combat/HealthComponent.h"
 #include "UI/HeartsWidget.h"
+#include "UI/PauseMenuWidget.h"
 #include "EngineUtils.h"
 #include "GameFramework/DamageType.h"
 #include "Kismet/GameplayStatics.h"
 
+AProyecto3_BakugansPlayerController::AProyecto3_BakugansPlayerController()
+{
+	PauseMenuClass = UPauseMenuWidget::StaticClass();
+}
+
 void AProyecto3_BakugansPlayerController::BeginPlay()
 {
 	Super::BeginPlay();
+
+	// Coming from the main menu the viewport is still in UI mode
+	if (IsLocalPlayerController())
+	{
+		SetInputMode(FInputModeGameOnly());
+		SetShowMouseCursor(false);
+	}
 
 	// only spawn touch controls on local player controllers
 	if (IsLocalPlayerController() && ShouldUseTouchControls())
@@ -63,6 +76,12 @@ void AProyecto3_BakugansPlayerController::SetupInputComponent()
 			}
 		}
 
+		// Pause keys: plain key bindings like the debug ones
+		for (const FKey& Key : UPauseMenuWidget::GetPauseKeys())
+		{
+			InputComponent->BindKey(Key, IE_Pressed, this, &AProyecto3_BakugansPlayerController::OpenPauseMenu);
+		}
+
 #if !UE_BUILD_SHIPPING
 		// Debug keys: plain key bindings, no input assets needed, gone in Shipping builds
 		InputComponent->BindKey(EKeys::K, IE_Pressed, this, &AProyecto3_BakugansPlayerController::DebugDamagePlayer);
@@ -94,6 +113,30 @@ void AProyecto3_BakugansPlayerController::OnPossess(APawn* InPawn)
 		HeartsWidget->SetPositionInViewport(FVector2D(32.f, 32.f));
 	}
 	HeartsWidget->BindToHealth(InPawn ? InPawn->FindComponentByClass<UHealthComponent>() : nullptr);
+}
+
+void AProyecto3_BakugansPlayerController::OpenPauseMenu()
+{
+	if (IsPaused())
+	{
+		return;
+	}
+
+	if (UPauseMenuWidget* PauseMenu = CreateWidget<UPauseMenuWidget>(this, PauseMenuClass))
+	{
+		PauseMenu->OnClosed.AddDynamic(this, &AProyecto3_BakugansPlayerController::ResumeGame);
+		PauseMenu->AddToPlayerScreen(100);
+		SetPause(true);
+		SetInputMode(FInputModeUIOnly());
+		SetShowMouseCursor(true);
+	}
+}
+
+void AProyecto3_BakugansPlayerController::ResumeGame()
+{
+	SetPause(false);
+	SetInputMode(FInputModeGameOnly());
+	SetShowMouseCursor(false);
 }
 
 bool AProyecto3_BakugansPlayerController::ShouldUseTouchControls() const

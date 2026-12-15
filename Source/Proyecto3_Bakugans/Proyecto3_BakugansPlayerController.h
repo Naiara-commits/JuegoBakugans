@@ -9,6 +9,7 @@
 class UInputMappingContext;
 class UUserWidget;
 class UHeartsWidget;
+class UPauseMenuWidget;
 
 /**
  *  Basic PlayerController class for a third person game
@@ -18,7 +19,10 @@ UCLASS(abstract)
 class AProyecto3_BakugansPlayerController : public APlayerController
 {
 	GENERATED_BODY()
-	
+
+public:
+	AProyecto3_BakugansPlayerController();
+
 protected:
 
 	/** Input Mapping Contexts */
@@ -48,6 +52,17 @@ protected:
 	/** The hearts on screen, created once and re-bound to every pawn we possess */
 	UPROPERTY()
 	TObjectPtr<UHeartsWidget> HeartsWidget;
+
+	/** Pause menu shown with Escape, P or gamepad Start */
+	UPROPERTY(EditAnywhere, Category="UI")
+	TSubclassOf<UPauseMenuWidget> PauseMenuClass;
+
+	/** Pauses the game and shows the pause menu */
+	void OpenPauseMenu();
+
+	/** Bound to the pause menu's OnClosed */
+	UFUNCTION()
+	void ResumeGame();
 
 	/** Gameplay initialization */
 	virtual void BeginPlay() override;
