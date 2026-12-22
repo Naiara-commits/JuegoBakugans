@@ -17,7 +17,7 @@ ASwitch::ASwitch()
 	Base = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Base"));
 	Base->SetupAttachment(RootComponent);
 	Base->SetCollisionProfileName(TEXT("BlockAllDynamic"));
-	Base->SetCollisionResponseToChannel(ECC_GameTraceChannel1, ECR_Overlap);
+	Base->SetCollisionResponseToChannel(ECC_Interact, ECR_Overlap);
 
 	Handle = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Handle"));
 	Handle->SetupAttachment(RootComponent);

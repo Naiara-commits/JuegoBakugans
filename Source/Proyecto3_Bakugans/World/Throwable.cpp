@@ -13,7 +13,7 @@ AThrowable::AThrowable()
 	// Overlaps the Interact channel, so the player's sweep sees it without stopping at it
 	Mesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Mesh"));
 	Mesh->SetCollisionProfileName(TEXT("PhysicsActor"));
-	Mesh->SetCollisionResponseToChannel(ECC_GameTraceChannel1, ECR_Overlap);
+	Mesh->SetCollisionResponseToChannel(ECC_Interact, ECR_Overlap);
 	Mesh->SetSimulatePhysics(true);
 	SetRootComponent(Mesh);
 

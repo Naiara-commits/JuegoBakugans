@@ -1,7 +1,6 @@
 #include "Player/InteractionComponent.h"
 
 #include "Core/Debug.h"
-#include "Interaction/Interactable.h"
 #include "DrawDebugHelpers.h"
 #include "Engine/World.h"
 #include "GameFramework/Actor.h"
